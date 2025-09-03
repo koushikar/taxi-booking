@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taxi Booking Service</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      margin-top: 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e68900;
+    }
+
+    #confirmation {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚖 Taxi Booking Service</h1>
+  </header>
+
+  <div class="container">
+    <h2>Book Your Taxi</h2>
+    <form id="bookingForm" onsubmit="return bookTaxi()">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="pickup">Pickup Location:</label>
+      <input type="text" id="pickup" required>
+
+      <label for="drop">Drop Location:</label>
+      <input type="text" id="drop" required>
+
+      <label for="carType">Car Type:</label>
+      <select id="carType" required>
+        <option value="">-- Select Car Type --</option>
+        <option value="Mini">Mini</option>
+        <option value="Sedan">Sedan</option>
+        <option value="SUV">SUV</option>
+      </select>
+
+      <label for="time">Pickup Time:</label>
+      <input type="time" id="time" required>
+
+      <button type="submit">Book Taxi</button>
+    </form>
+
+    <div id="confirmation"></div>
+  </div>
+
+  <script>
+    function bookTaxi() {
+      let name = document.getElementById("name").value;
+      let pickup = document.getElementById("pickup").value;
+      let drop = document.getElementById("drop").value;
+      let carType = document.getElementById("carType").value;
+      let time = document.getElementById("time").value;
+
+      let message = `
+        <h3>✅ Booking Confirmed!</h3>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Pickup:</b> ${pickup}</p>
+        <p><b>Drop:</b> ${drop}</p>
+        <p><b>Car Type:</b> ${carType}</p>
+        <p><b>Pickup Time:</b> ${time}</p>
+        <p>🚖 Your taxi is on the way!</p>
+      `;
+
+      document.getElementById("confirmation").innerHTML = message;
+      document.getElementById("confirmation").style.display = "block";
+
+      // Prevent form from refreshing page
+      return false;
+    }
+  </script>
+</body>
+</html>
